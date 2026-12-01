@@ -1,0 +1,25 @@
+{
+  "name": "playwright-ui-api-tests",
+  "version": "0.1.0",
+  "description": "UI - API tests with Playwright Test in TypeScript",
+  "private": true,
+  "scripts": {
+    "test": "playwright test --config=playwright.config.ts",
+    "test:chromium": "playwright test --config=playwright.config.ts --project=chromium",
+    "test:tag": "playwright test --config=playwright.config.ts --grep",
+    "test:headed": "playwright test --config=playwright.config.ts --headed",
+    "test:ui": "playwright test --config=playwright.config.ts --ui",
+    "report": "playwright show-report generate-reports/html",
+    "typecheck": "tsc",
+    "install:browsers": "playwright install chromium firefox webkit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Chandrika Desai"
+}

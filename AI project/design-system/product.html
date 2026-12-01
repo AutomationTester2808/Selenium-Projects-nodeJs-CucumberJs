@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../images/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../images/logo/logo-mark-512.png">
+  <title>Package · Memory Makers</title>
+  <meta name="description" content="Event decoration packages by Memory Makers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-system.css">
+  <style>
+    /* Placeholders shown until a real photo exists in /images */
+    .ph { width: 100%; height: 100%; display: grid; place-items: center; color: rgb(255 255 255 / .85); }
+    .ph .icon { width: 38%; height: 38%; stroke-width: 1.25; }
+    .ph--1 { background: linear-gradient(135deg, var(--brand-300), var(--gold-200)); }
+    .ph--2 { background: linear-gradient(135deg, var(--navy-300), var(--brand-200)); }
+    .ph--3 { background: linear-gradient(135deg, var(--gold-400), var(--brand-300)); }
+    .ph--4 { background: linear-gradient(135deg, var(--skyblue-500), var(--navy-200)); }
+    .ph--5 { background: linear-gradient(135deg, var(--brand-400), var(--brand-200)); }
+    .ph--6 { background: linear-gradient(135deg, var(--gold-500), var(--gold-100)); }
+    .related { padding-block: var(--space-10); border-top: 1px solid var(--color-border); }
+    .related .section-head { margin-bottom: var(--space-6); }
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-balloon" viewBox="0 0 24 24"><path d="M12 15c-3.3 0-6-3-6-6.5S8.7 2 12 2s6 3 6 6.5S15.3 15 12 15Z"/><path d="m11 17 1-2 1 2Z"/><path d="M12 17c0 2-2 2.5-2 5"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="logo" href="style-guide.html"><img class="logo__icon" src="../images/logo/logo-mark.svg" alt="" width="44" height="44"><span class="logo__text"><span class="logo__mark">memory<span>makers</span></span><span class="logo__tag">Creative decor at your doorstep</span></span></a>
+    <a class="btn btn--ghost btn--sm" href="style-guide.html#packages"><svg class="icon icon--sm"><use href="#i-left"/></svg>All packages</a>
+    <div class="site-header__actions">
+      <a class="icon-btn icon-btn--plain" href="tel:+3200000000" aria-label="Call support"><svg class="icon"><use href="#i-headset"/></svg></a>
+      <a class="icon-btn icon-btn--plain has-count" href="style-guide.html#cart" aria-label="Cart" id="cart-link"><svg class="icon"><use href="#i-bag"/></svg><span class="icon-count" id="cart-count" hidden>0</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="main">
+  <ol class="breadcrumb" style="padding-top: var(--space-6)" id="crumbs">
+    <li><a href="style-guide.html">Home</a></li>
+  </ol>
+  <div id="content"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="margin-top: 0">
+      <span>© 2026 Memory Makers · All Rights Reserved</span>
+      <nav aria-label="Legal"><a href="style-guide.html#faq">FAQ</a><a href="style-guide.html#packages">Packages</a></nav>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox is-fit" id="lightbox" aria-label="Photo">
+  <div class="lightbox__bar">
+    <button class="icon-btn" id="lb-toggle" aria-label="Show actual size"><svg class="icon"><use href="#i-expand"/></svg></button>
+    <button class="icon-btn" id="lb-close" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <img id="lb-img" alt="">
+</dialog>
+
+<div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+  const id = new URLSearchParams(location.search).get('id');
+  const p = productOf(id);
+  let cart = store.get('cart', []).filter(productOf);
+
+  function updateCart() {
+    const n = cart.length, badge = $('#cart-count');
+    badge.textContent = n; badge.hidden = n === 0;
+    $('#cart-link').setAttribute('aria-label', n ? `Cart, ${n} item${n > 1 ? 's' : ''}` : 'Cart');
+  }
+
+  const cardHTML = q => `
+    <a class="card" href="${productUrl(q)}">
+      <div class="card__media">${productMedia(q)}${q.badge ? `<span class="badge ${q.badgeClass || ''}">${q.badge}</span>` : ''}</div>
+      <div class="card__body">
+        <span class="card__title">${q.title}</span>
+        <span class="card__rating"><span class="rating">${q.rating.toFixed(1)}</span><span class="rating-count">${q.reviews} reviews</span></span>
+        <span class="price"><span class="price__now">${money(q.price)}</span><span class="price__was">${money(q.mrp)}</span><span class="price__off">${discount(q)}% off</span></span>
+      </div>
+    </a>`;
+
+  if (!p) {
+    document.title = 'Package not found · Memory Makers';
+    $('#content').innerHTML = `
+      <div class="empty-state" style="margin-block: var(--space-10)">
+        ${icon('search', 'icon--lg')}
+        <strong>We couldn't find that package</strong>
+        <p>It may have been renamed or removed.</p>
+        <a class="btn btn--primary btn--sm" href="style-guide.html#packages">Browse all packages</a>
+      </div>`;
+  } else {
+    const cat = catOf(p.cat), style = STYLES.find(s => s.key === p.style);
+    document.title = `${p.title} · Memory Makers`;
+    $('meta[name="description"]').content = `${p.title}: ${p.desc || DESCRIPTIONS[p.cat]} From ${money(p.price)}.`;
+    $('#crumbs').insertAdjacentHTML('beforeend', `<li><a href="style-guide.html#packages">${cat.label}</a></li><li aria-current="page">${p.title}</li>`);
+
+    const square = `${IMG}products/${p.id}.jpg`, full = `${IMG}products/full/${p.id}.jpg`;
+    const related = PRODUCTS.filter(q => q.cat === p.cat && q.id !== p.id).slice(0, 4);
+
+    $('#content').innerHTML = `
+      <article class="product-page">
+        <figure class="gallery" id="gallery">
+          <div class="ph ph--${cat.ph}" aria-hidden="true">${icon('balloon')}</div>
+        </figure>
+        <div class="product-info">
+          ${p.badge ? `<span><span class="badge ${p.badgeClass || ''}">${p.badge}</span></span>` : ''}
+          <h1>${p.title}</h1>
+          <span class="card__rating"><span class="rating">${p.rating.toFixed(1)}</span><span class="rating-count">${p.reviews} reviews</span></span>
+          <div class="price"><span class="price__now">${money(p.price)}</span><span class="price__was">${money(p.mrp)}</span><span class="price__off">${discount(p)}% off</span></div>
+          <p class="footnote" style="margin-top: calc(var(--space-2) * -1)">Price includes setup and cleanup.</p>
+          <p class="product-info__desc">${p.desc || DESCRIPTIONS[p.cat]}</p>
+          <div class="tag-row"><span class="badge badge--soft">${cat.label}</span><span class="badge badge--soft">${style.label}</span></div>
+          <div>
+            <h2 class="info-item__title" style="margin-bottom: var(--space-2)">What's included</h2>
+            <ul class="check-list">${INCLUDES.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>
+          <div class="product-info__actions">
+            <a class="btn btn--primary btn--lg" href="style-guide.html#book=${encodeURIComponent(p.id)}">Book now</a>
+            <button class="btn btn--outline btn--lg" id="add-to-cart">${icon('bag', 'icon--sm')}Add to cart</button>
+          </div>
+          <div class="product-info__note">
+            <div>${icon('clock', 'icon--sm')}Ready before the time you choose</div>
+            <div>${icon('calendar', 'icon--sm')}Free date change up to 24 hours before</div>
+            <div>${icon('shield', 'icon--sm')}Secure payment, with an advance option</div>
+          </div>
+        </div>
+      </article>
+      ${related.length ? `
+      <section class="related">
+        <div class="section-head" style="border-bottom: 0; padding-bottom: 0">
+          <h2 class="section-title section-title--bar">More ${cat.label.toLowerCase()}</h2>
+          <a class="section-head__link" href="style-guide.html#packages">See all <svg class="icon icon--sm"><use href="#i-right"/></svg></a>
+        </div>
+        <div class="grid-products">${related.map(cardHTML).join('')}</div>
+      </section>` : ''}`;
+
+    // Full photo: try the uncropped version, then the square one, else keep the placeholder
+    const img = new Image();
+    img.className = 'gallery__img';
+    img.alt = p.title;
+    img.onload = () => {
+      const g = $('#gallery');
+      g.innerHTML = '';
+      g.append(img);
+      g.insertAdjacentHTML('beforeend', `<button class="icon-btn gallery__zoom" id="zoom" aria-label="View photo full screen">${icon('expand')}</button>`);
+      const open = () => { $('#lb-img').src = img.src; $('#lb-img').alt = p.title; openModal('lightbox'); };
+      img.addEventListener('click', open);
+      $('#zoom').addEventListener('click', open);
+    };
+    img.onerror = () => { if (img.src.includes('/full/')) img.src = square; };
+    img.src = full;
+
+    $('#add-to-cart').addEventListener('click', () => {
+      cart = store.get('cart', []).filter(productOf);
+      if (cart.includes(p.id)) { toast('This package is already in your cart'); return; }
+      cart.push(p.id); store.set('cart', cart); updateCart();
+      toast(`Added "${p.title}" to your cart`);
+    });
+  }
+
+  // Lightbox: fit to screen, or actual size
+  const lb = $('#lightbox');
+  $('#lb-close').addEventListener('click', () => lb.close());
+  $('#lb-toggle').addEventListener('click', () => {
+    const fit = lb.classList.toggle('is-fit');
+    $('#lb-toggle').setAttribute('aria-label', fit ? 'Show actual size' : 'Fit to screen');
+    $('#lb-toggle').innerHTML = icon(fit ? 'expand' : 'fit');
+  });
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+  updateCart();
+</script>
+</body>
+</html>

@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../images/logo/logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../images/logo/logo-mark-512.png">
+  <title>Memory Makers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="design-system.css">
+  <style>
+    .sg-section { padding-block: var(--space-10); border-bottom: 1px solid var(--color-border); scroll-margin-top: 8rem; }
+    .sg-section > h2 { margin-bottom: var(--space-6); }
+    .sg-stack > * + * { margin-top: var(--space-6); }
+    .sg-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+    .sg-label { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-text-subtle); text-transform: uppercase; letter-spacing: var(--tracking-wider); margin-bottom: var(--space-3); }
+    .sg-type > * + * { margin-top: var(--space-3); }
+    /* Placeholders shown until a real photo exists in /images */
+    .ph { width: 100%; height: 100%; display: grid; place-items: center; color: rgb(255 255 255 / .85); }
+    .ph .icon { width: 38%; height: 38%; stroke-width: 1.25; }
+    .ph--1 { background: linear-gradient(135deg, var(--brand-300), var(--gold-200)); }
+    .ph--2 { background: linear-gradient(135deg, var(--navy-300), var(--brand-200)); }
+    .ph--3 { background: linear-gradient(135deg, var(--gold-400), var(--brand-300)); }
+    .ph--4 { background: linear-gradient(135deg, var(--skyblue-500), var(--navy-200)); }
+    .ph--5 { background: linear-gradient(135deg, var(--brand-400), var(--brand-200)); }
+    .ph--6 { background: linear-gradient(135deg, var(--gold-500), var(--gold-100)); }
+    .style-tile__img .ph { background: none; color: var(--color-primary); }
+    .style-tile__img .ph .icon { width: 1.125rem; height: 1.125rem; stroke-width: 1.75; }
+  </style>
+</head>
+<body>
+
+<!-- Icon sprite (stroke icons) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9ZM19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7Z"/></symbol>
+  <symbol id="i-asc" viewBox="0 0 24 24"><path d="m3 8 4-4 4 4M7 4v16M11 12h4M11 16h7M11 20h10"/></symbol>
+  <symbol id="i-desc" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4M7 20V4M11 4h10M11 8h7M11 12h4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.6-1.1l3.7-6a.7.7 0 0 1 1.2 0l3.7 6a.7.7 0 0 1-.6 1.1z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38A1 1 0 0 0 17.52 9H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-balloon" viewBox="0 0 24 24"><path d="M12 15c-3.3 0-6-3-6-6.5S8.7 2 12 2s6 3 6 6.5S15.3 15 12 15Z"/><path d="m11 17 1-2 1 2Z"/><path d="M12 17c0 2-2 2.5-2 5"/></symbol>
+  <symbol id="i-arch" viewBox="0 0 24 24"><path d="M4 21V11a8 8 0 0 1 16 0v10M8 21V11a4 4 0 0 1 8 0v10"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-cake" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-baby" viewBox="0 0 24 24"><path d="M9 12h.01M15 12h.01M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M11.6 3.3a.5.5 0 0 1 .8 0l2.9 5.6a1 1 0 0 0 1.5.3l4.3-3.7a.5.5 0 0 1 .8.5l-2.8 10.3a1 1 0 0 1-1 .7H5.9a1 1 0 0 1-1-.7L2.1 6a.5.5 0 0 1 .8-.5l4.3 3.7a1 1 0 0 0 1.5-.3zM5 21h14"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+</svg>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container site-header__bar">
+    <button class="icon-btn icon-btn--plain menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" id="menu-btn"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <a class="logo" href="#top"><img class="logo__icon" src="../images/logo/logo-mark.svg" alt="" width="44" height="44"><span class="logo__text"><span class="logo__mark">memory<span>makers</span></span><span class="logo__tag">Creative decor at your doorstep</span></span></a>
+    <button class="location-btn" type="button" data-action="open-city">
+      <svg class="icon"><use href="#i-pin"/></svg>
+      <span><small>Decorate in</small><strong data-city-label>Select City</strong></span>
+      <svg class="icon icon--sm"><use href="#i-down"/></svg>
+    </button>
+    <label class="search site-header__search">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <span class="sr-only">Search decorations</span>
+      <input type="search" id="search" placeholder="Search decorations…" autocomplete="off">
+      <span class="kbd" aria-hidden="true">Ctrl</span><span class="kbd" aria-hidden="true">K</span>
+    </label>
+    <div class="site-header__actions">
+      <a class="icon-btn icon-btn--plain" href="tel:+3200000000" aria-label="Call support"><svg class="icon"><use href="#i-headset"/></svg></a>
+      <button class="icon-btn icon-btn--plain has-count" data-action="open-cart" aria-label="Cart"><svg class="icon"><use href="#i-bag"/></svg><span class="icon-count" id="cart-count" hidden>0</span></button>
+      <button class="site-header__signin" data-action="open-signin"><svg class="icon"><use href="#i-user"/></svg><span id="signin-label">Sign In</span></button>
+    </div>
+  </div>
+  <nav aria-label="Main">
+    <ul class="nav container" id="site-nav">
+      <li><a class="nav__link nav__link--menu" href="#packages" data-nav-cat="birthday">Birthday</a></li>
+      <li><a class="nav__link nav__link--menu" href="#packages" data-nav-cat="anniversary">Anniversary</a></li>
+      <li><a class="nav__link nav__link--menu" href="#packages" data-nav-cat="baby-shower">Baby &amp; Kids</a></li>
+      <li><a class="nav__link nav__link--menu" href="#packages" data-nav-cat="corporate">Corporate</a></li>
+      <li><a class="nav__link nav__link--menu" href="#packages" data-nav-cat="community">Community Events</a></li>
+      <li><a class="nav__link nav__link--menu" href="#packages" data-nav-cat="premium">Premium</a></li>
+      <li><a class="nav__link nav__link--menu" href="#" data-action="open-city">Cities <span class="count-badge">14</span></a></li>
+      <li><a class="nav__link nav__link--menu" href="#faq">FAQ</a></li>
+      <li><a class="nav__link" href="#enquiry" data-action="open-enquiry">Plan your event</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="container" id="top">
+
+  <!-- PAGE HEAD + CATEGORIES -->
+  <section class="sg-section sg-stack">
+    <ol class="breadcrumb">
+      <li><a href="#top">Home</a></li>
+      <li aria-current="page">Event Decorations</li>
+    </ol>
+    <div class="page-head" style="margin-top: var(--space-4)">
+      <h1>Event Decoration by Memory Makers</h1>
+      <p class="page-head__meta"><span class="rating">4.9</span> <strong id="total-ratings">0</strong> ratings across <span id="total-packages">0</span> packages</p>
+      <p class="page-head__tagline">Events are memories — call us to make them memorable | Corporate · Community · Birthdays</p>
+    </div>
+    <div class="grid-categories" id="categories" role="group" aria-label="Filter by occasion"></div>
+  </section>
+
+  <!-- SORT, FILTER, PRODUCTS -->
+  <section class="sg-section sg-stack" id="packages">
+    <div class="section-label">
+      <svg class="icon icon--sm"><use href="#i-sliders"/></svg><span>Sort &amp; filter</span>
+      <span class="section-label__meta"><button class="link-btn" id="clear-filters" hidden>Clear filters</button>&nbsp; <strong id="result-count">0</strong> packages</span>
+    </div>
+    <div class="sg-row" id="chips" role="group" aria-label="Sort by">
+      <button class="chip" data-sort="popular" aria-pressed="true"><svg class="icon icon--sm"><use href="#i-trend"/></svg>Popularity</button>
+      <button class="chip" data-sort="new" aria-pressed="false"><svg class="icon icon--sm"><use href="#i-sparkle"/></svg>New Arrivals</button>
+      <button class="chip" data-sort="low" aria-pressed="false"><svg class="icon icon--sm"><use href="#i-asc"/></svg>Low to High</button>
+      <button class="chip" data-sort="high" aria-pressed="false"><svg class="icon icon--sm"><use href="#i-desc"/></svg>High to Low</button>
+    </div>
+    <div class="style-filter">
+      <p class="style-filter__title"><svg class="icon icon--sm"><use href="#i-shapes"/></svg>Shop by Style</p>
+      <div class="style-filter__list" id="styles" role="group" aria-label="Decoration style"></div>
+    </div>
+    <div class="grid-products" id="cards" aria-live="polite"></div>
+  </section>
+
+  <!-- BEFORE YOU BOOK -->
+  <section class="sg-section">
+    <div class="section-head">
+      <h3>Before you book</h3>
+      <button class="section-head__link" data-action="open-policy">Full policy <svg class="icon icon--sm"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="info-grid" style="margin-block: var(--space-5) var(--space-8)">
+      <div class="info-item">
+        <span class="info-item__icon"><svg class="icon icon--sm"><use href="#i-card"/></svg></span>
+        <div><h4 class="info-item__title">Paying for it</h4><p>Pay in full, or pay an advance to reserve your slot. You see the amount at checkout before you pay.</p></div>
+      </div>
+      <div class="info-item">
+        <span class="info-item__icon"><svg class="icon icon--sm"><use href="#i-clock"/></svg></span>
+        <div><h4 class="info-item__title">On the day</h4><p>You choose when the decor should be ready. Our team arrives early and finishes before your guests do.</p></div>
+      </div>
+      <div class="info-item">
+        <span class="info-item__icon"><svg class="icon icon--sm"><use href="#i-calendar"/></svg></span>
+        <div><h4 class="info-item__title">Moving the date</h4><p>Free up to 24 hours before, subject to availability. Within 24 hours, we decide case by case.</p></div>
+      </div>
+    </div>
+    <h4 class="info-item__title">If you cancel</h4>
+    <ul class="policy-list" id="policy-list">
+      <li>More than 7 days before <strong class="is-good">Full refund</strong></li>
+      <li>3–7 days before <strong>€15 charge</strong></li>
+      <li>24–72 hours before <strong>€30 or 50%, whichever is lower</strong></li>
+      <li>Less than 24 hours <strong>No refund</strong></li>
+    </ul>
+    <p class="footnote" style="margin-top: var(--space-3)">Peak dates such as Valentine's Day, Christmas and New Year's Eve cannot be cancelled or refunded.</p>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sg-section">
+    <div class="section-head">
+      <h2 class="section-title section-title--bar">What Our Customers Say</h2>
+      <div class="section-head__actions">
+        <button class="icon-btn icon-btn--lg" aria-label="Previous reviews" data-scroll="-1"><svg class="icon"><use href="#i-left"/></svg></button>
+        <button class="icon-btn icon-btn--lg" aria-label="Next reviews" data-scroll="1"><svg class="icon"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+    <div class="rating-summary" style="padding-block: var(--space-5); border-bottom: 1px solid var(--color-border); margin-bottom: var(--space-4)">
+      <span class="rating-summary__score">4.8</span>
+      <div><div class="stars" aria-label="4.8 out of 5">★★★★★</div><div class="rating-summary__count"><strong>128</strong> reviews</div></div>
+    </div>
+    <div class="carousel" id="reviews" tabindex="0" aria-label="Customer reviews"></div>
+  </section>
+
+  <!-- EVENT ENQUIRY -->
+  <section class="sg-section" id="enquiry">
+    <div class="cta-tile">
+      <div class="cta-tile__text">
+        <span class="cta-tile__icon"><svg class="icon icon--lg"><use href="#i-sparkle"/></svg></span>
+        <h2>Plan your event with us</h2>
+        <p>Tell us what you're celebrating and we'll send you a decor plan and a quote within one working day. There's nothing to pay yet.</p>
+        <ul class="check-list">
+          <li>Free quote that fits your budget</li>
+          <li>Corporate, community and private events</li>
+          <li>We reply by phone, WhatsApp or email</li>
+        </ul>
+      </div>
+      <button class="btn btn--primary btn--lg" type="button" data-action="open-enquiry">Get a free quote <svg class="icon icon--sm"><use href="#i-right"/></svg></button>
+    </div>
+
+    <!-- Enquiry pop-up (opened by the tile button and the "Plan your event" menu link) -->
+    <dialog class="modal modal--wide" id="enquiry-modal" aria-labelledby="eq-title">
+      <div class="modal__head"><h2 id="eq-title">Plan your event</h2><button class="icon-btn icon-btn--plain" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <form id="enquiry-form" novalidate>
+        <div class="modal__body">
+          <fieldset class="form-group">
+            <legend class="form-group__title">About your event</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="eq-event">Event type</label>
+                <select class="input" id="eq-event" name="event"><option value="">Choose an event type</option></select>
+                <span class="field__error" data-error-for="event" hidden></span>
+              </div>
+              <div class="field">
+                <label for="eq-date">Event date</label>
+                <input class="input" id="eq-date" name="date" type="date">
+                <span class="field__error" data-error-for="date" hidden></span>
+              </div>
+              <div class="field">
+                <label for="eq-location">Location</label>
+                <input class="input" id="eq-location" name="location" list="eq-cities" autocomplete="address-level2" placeholder="City or venue, e.g. Ghent">
+                <datalist id="eq-cities"></datalist>
+                <span class="field__error" data-error-for="location" hidden></span>
+              </div>
+              <div class="field">
+                <label for="eq-guests">Number of guests</label>
+                <input class="input" id="eq-guests" name="guests" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 40">
+                <span class="field__error" data-error-for="guests" hidden></span>
+              </div>
+              <div class="field">
+                <label for="eq-budget">Budget range</label>
+                <select class="input" id="eq-budget" name="budget"><option value="">Choose a budget</option></select>
+                <span class="field__error" data-error-for="budget" hidden></span>
+              </div>
+              <div class="field">
+                <label for="eq-theme">Theme or style <span class="optional">(optional)</span></label>
+                <input class="input" id="eq-theme" name="theme" maxlength="120" placeholder="e.g. Race cars, pastel, black &amp; gold">
+              </div>
+              <fieldset class="field field--full" id="eq-services-group" aria-describedby="eq-services-err">
+                <legend>Services required <span class="optional">(choose one or more)</span></legend>
+                <div class="check-grid" id="eq-services"></div>
+                <span class="field__error" id="eq-services-err" data-error-for="services" hidden></span>
+              </fieldset>
+            </div>
+          </fieldset>
+          <fieldset class="form-group">
+            <legend class="form-group__title">Your details</legend>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="eq-name">Name</label>
+                <input class="input" id="eq-name" name="name" autocomplete="name" placeholder="Full name">
+                <span class="field__error" data-error-for="name" hidden></span>
+              </div>
+              <div class="field">
+                <label for="eq-email">Email</label>
+                <input class="input" id="eq-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+                <span class="field__error" data-error-for="email" hidden></span>
+              </div>
+              <div class="field">
+                <label for="eq-phone">Phone / WhatsApp</label>
+                <input class="input" id="eq-phone" name="phone" type="tel" inputmode="tel" maxlength="17" autocomplete="tel" placeholder="0470 12 34 56">
+                <span class="field__error" data-error-for="phone" hidden></span>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="modal__foot">
+          <p class="footnote modal__foot-note">This is a demo form. Nothing is sent yet.</p>
+          <button class="btn btn--outline" type="button" data-close>Cancel</button>
+          <button class="btn btn--primary" type="submit">Get my free quote</button>
+        </div>
+      </form>
+      <div class="modal__body" id="enquiry-success" hidden></div>
+    </dialog>
+  </section>
+
+  <!-- QUICK DETAILS TABLE + FAQ -->
+  <section class="sg-section sg-stack" id="faq">
+    <div>
+      <h3 style="margin-bottom: var(--space-3)">Event decoration from €60, with verified decorators and same-day setup</h3>
+      <p style="color: var(--color-text-muted); font-size: var(--text-sm)">From office launches to neighbourhood festivals and first birthdays, Memory Makers plans, sets up and clears away every decoration. Prices are fixed when you book, and the photos are of setups we have really done. <a href="#packages" style="text-decoration: underline">See our packages</a></p>
+    </div>
+    <h3>Quick details</h3>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Feature</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Starting price</td><td>€60</td></tr>
+          <tr><td>Setup time</td><td>60 to 120 minutes</td></tr>
+          <tr><td>Same-day decoration</td><td>Available (book by 13:00)</td></tr>
+          <tr><td>Event types</td><td>Corporate, community, birthday, anniversary, baby shower</td></tr>
+          <tr><td>Venues</td><td>Home, office, banquet hall, community hall, outdoor</td></tr>
+          <tr><td>Booking time</td><td>Under 2 minutes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="max-width: var(--container-3xl); margin-inline: auto; padding-top: var(--space-6)">
+      <h2 style="text-align: center">Frequently Asked Questions</h2>
+      <p style="text-align: center; color: var(--color-text-muted); margin: var(--space-2) 0 var(--space-6)">Everything you need to know about booking with Memory Makers</p>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>How much does event decoration cost?</summary>
+          <div class="faq__body">Home packages start at €60. Corporate and community events are quoted by venue size and theme. Every price includes setup and cleanup.</div>
+        </details>
+        <details class="faq">
+          <summary>Do you decorate offices and corporate events?</summary>
+          <div class="faq__body">Yes. We decorate product launches, annual days, festive office decor and team celebrations, including setup before or after office hours.</div>
+        </details>
+        <details class="faq">
+          <summary>Can I book same-day decoration?</summary>
+          <div class="faq__body">Yes, in most cities, if you book by 13:00 and a decorator is available.</div>
+        </details>
+        <details class="faq">
+          <summary>How far in advance should I book?</summary>
+          <div class="faq__body">Book 3–5 days ahead for home events and 2–3 weeks ahead for corporate or community events.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="trust-strip">
+      <div class="trust"><span class="trust__icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>Secure Payments</strong><span>Encrypted transactions</span></div></div>
+      <div class="trust"><span class="trust__icon"><svg class="icon"><use href="#i-truck"/></svg></span><div><strong>Setup at Your Venue</strong><span>Homes, offices and halls</span></div></div>
+      <div class="trust"><span class="trust__icon"><svg class="icon"><use href="#i-headset"/></svg></span><div><strong>Dedicated Support</strong><span>Help from 10:00 to 19:00</span></div></div>
+    </div>
+
+    <div style="padding-top: var(--space-8)">
+      <p class="sg-label" style="letter-spacing: var(--tracking-widest)">Popular at Memory Makers</p>
+      <div class="link-group">
+        <h4 class="link-group__title">Decoration Services</h4>
+        <ul class="link-list" id="footer-services"></ul>
+      </div>
+      <div class="link-group">
+        <h4 class="link-group__title">Top Cities</h4>
+        <ul class="link-list" id="footer-cities"></ul>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="logo" href="#top"><img class="logo__icon" src="../images/logo/logo-mark.svg" alt="" width="44" height="44"><span class="logo__text"><span class="logo__mark">memory<span>makers</span></span><span class="logo__tag">Creative decor at your doorstep</span></span></a>
+        <p>Decorations for corporate events, community celebrations and birthdays, set up wherever you need them.</p>
+        <a class="footer-phone" href="tel:+3200000000">+32 0 000 00 00</a>
+        <div class="social">
+          <a class="icon-btn" href="#" aria-label="Instagram"><svg class="icon icon--sm"><use href="#i-insta"/></svg></a>
+          <a class="icon-btn" href="#" aria-label="Facebook"><svg class="icon icon--sm"><use href="#i-fb"/></svg></a>
+          <a class="icon-btn" href="#" aria-label="LinkedIn"><svg class="icon icon--sm"><use href="#i-in"/></svg></a>
+          <a class="icon-btn" href="#" aria-label="X"><svg class="icon icon--sm"><use href="#i-x"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-heading">Important links</h4>
+        <ul class="footer-links">
+          <li><a href="#">Terms &amp; Conditions</a></li><li><a href="#">About Us</a></li><li><a href="#">Privacy Policy</a></li><li><button class="link-btn" style="color: var(--color-text); font-weight: 400" data-action="open-policy">Cancellation Policy</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer-heading">Info</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+3200000000">Contact Us</a></li><li><a href="#packages">Our Packages</a></li><li><button class="link-btn" style="color: var(--color-text); font-weight: 400" data-action="open-enquiry">Corporate Enquiries</button></li><li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Memory Makers · All Rights Reserved</span>
+      <nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- DIALOGS -->
+<dialog class="modal modal--wide" id="product-modal" aria-labelledby="pm-title">
+  <div class="modal__head"><h2 id="pm-title">Package</h2><button class="icon-btn icon-btn--plain" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="modal__body" id="pm-body"></div>
+</dialog>
+
+<dialog class="modal modal--wide" id="booking-modal" aria-labelledby="bk-title">
+  <div class="modal__head"><h2 id="bk-title">Book your decoration</h2><button class="icon-btn icon-btn--plain" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <form id="booking-form" novalidate>
+    <div class="modal__body">
+      <div class="form-grid">
+        <div class="field field--full">
+          <label for="bk-package">Package</label>
+          <select class="input" id="bk-package" name="package"></select>
+        </div>
+        <div class="field">
+          <label for="bk-name">Your name</label>
+          <input class="input" id="bk-name" name="name" autocomplete="name" placeholder="Full name">
+          <span class="field__error" data-error-for="name" hidden></span>
+        </div>
+        <div class="field">
+          <label for="bk-phone">Mobile number</label>
+          <input class="input" id="bk-phone" name="phone" type="tel" inputmode="tel" maxlength="17" autocomplete="tel-national" placeholder="0470 12 34 56">
+          <span class="field__error" data-error-for="phone" hidden></span>
+        </div>
+        <div class="field">
+          <label for="bk-date">Event date</label>
+          <input class="input" id="bk-date" name="date" type="date">
+          <span class="field__error" data-error-for="date" hidden></span>
+        </div>
+        <div class="field">
+          <label for="bk-slot">Ready by</label>
+          <select class="input" id="bk-slot" name="slot">
+            <option value="">Choose a time</option>
+            
+          </select>
+          <span class="field__error" data-error-for="slot" hidden></span>
+        </div>
+        <div class="field">
+          <label for="bk-city">City</label>
+          <select class="input" id="bk-city" name="city"></select>
+          <span class="field__error" data-error-for="city" hidden></span>
+        </div>
+        <div class="field">
+          <label for="bk-venue">Venue type</label>
+          <select class="input" id="bk-venue" name="venue">
+            <option>Home</option><option>Office</option><option>Banquet hall</option><option>Community hall</option><option>Outdoor</option>
+          </select>
+        </div>
+        <div class="field field--full">
+          <label for="bk-notes">Theme or special requests <span style="color: var(--color-text-subtle); font-weight: 400">(optional)</span></label>
+          <textarea class="input" id="bk-notes" name="notes" placeholder="Colours, theme, name on the banner, guest count…"></textarea>
+        </div>
+      </div>
+      <p class="footnote">This is a demo booking form. Nothing is sent or charged yet.</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--outline" type="button" data-close>Cancel</button>
+      <button class="btn btn--primary" type="submit">Confirm booking</button>
+    </div>
+  </form>
+  <div class="modal__body" id="booking-success" hidden></div>
+</dialog>
+
+<dialog class="modal" id="cart-modal" aria-labelledby="cart-title">
+  <div class="modal__head"><h2 id="cart-title">Your cart</h2><button class="icon-btn icon-btn--plain" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="modal__body" id="cart-body"></div>
+</dialog>
+
+<dialog class="modal" id="signin-modal" aria-labelledby="si-title">
+  <div class="modal__head"><h2 id="si-title">Sign in</h2><button class="icon-btn icon-btn--plain" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="modal__body" id="signin-body"></div>
+</dialog>
+
+<dialog class="modal" id="city-modal" aria-labelledby="city-title">
+  <div class="modal__head"><h2 id="city-title">Choose your city</h2><button class="icon-btn icon-btn--plain" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="modal__body"><div class="city-grid" id="city-grid" role="group" aria-label="Cities"></div></div>
+</dialog>
+
+<dialog class="modal" id="policy-modal" aria-labelledby="pol-title">
+  <div class="modal__head"><h2 id="pol-title">Booking &amp; cancellation policy</h2><button class="icon-btn icon-btn--plain" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="modal__body">
+    <ul class="check-list">
+      <li>Pay in full, or pay an advance to reserve your slot.</li>
+      <li>Our team arrives early and finishes before the time you choose.</li>
+      <li>Date changes are free up to 24 hours before, subject to availability.</li>
+      <li>Every price includes setup and cleanup.</li>
+    </ul>
+    <h4 class="info-item__title">If you cancel</h4>
+    <ul class="policy-list" id="policy-copy"></ul>
+    <p class="footnote">Peak dates such as Valentine's Day, Christmas and New Year's Eve cannot be cancelled or refunded.</p>
+  </div>
+</dialog>
+
+<div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+  /* Data and helpers (PRODUCTS, CATEGORIES, money(), toast()…) come from data.js */
+  const REVIEWS = [
+    ['Sofie Peeters', 'SP', '', '4.9', 'Our company anniversary stage looked stunning, and the team finished setup before our CEO arrived.', 'Antwerp · Sep 2026'],
+    ['Lucas Dubois', 'LD', 'avatar--brand', '4.8', 'They decorated our neighbourhood summer festival and handled everything for 300 families.', 'Liège · Sep 2026'],
+    ['Emma Janssens', 'EJ', 'avatar--sky', '4.7', 'My daughter\'s first birthday was beautiful. They arrived on time, kept it neat and were very friendly.', 'Ghent · Aug 2026'],
+    ['Youssef El Amrani', 'YE', '', '5.0', 'We booked a surprise anniversary setup at short notice, and it looked exactly like the photos.', 'Brussels · Aug 2026'],
+  ];
+
+  /* ---------- State ---------- */
+  const state = { cat: null, style: 'all', sort: 'popular', q: '' };
+  let cart = store.get('cart', []).filter(productOf);
+  let city = CITIES.includes(store.get('city', null)) ? store.get('city', null) : null;
+  let user = store.get('user', null);
+  if (user && !isPhone(user.phone)) user = null;
+
+  /* ---------- Listing: categories, styles, products ---------- */
+  $('#categories').innerHTML = CATEGORIES.map(c => `
+    <button class="category" data-cat="${c.key}" aria-pressed="false">
+      <div class="category__img">${media(`${IMG}categories/${c.key}.jpg`, c.label, c.ph, c.icon)}</div>
+      <span class="category__label">${c.label}</span>
+    </button>`).join('');
+
+  $('#styles').innerHTML = STYLES.map(s => `
+    <button class="style-tile" data-style="${s.key}" aria-pressed="${s.key === 'all'}">
+      <span class="style-tile__img">${media(`${IMG}styles/${s.key}.jpg`, '', 0, s.icon)}</span>${s.label}
+    </button>`).join('');
+
+  const SORTERS = {
+    popular: (a, b) => b.rating * b.reviews - a.rating * a.reviews,
+    new: (a, b) => b.added.localeCompare(a.added),
+    low: (a, b) => a.price - b.price,
+    high: (a, b) => b.price - a.price,
+  };
+
+  function visibleProducts() {
+    const q = state.q.trim().toLowerCase();
+    return PRODUCTS.filter(p =>
+      (!state.cat || p.cat === state.cat) &&
+      (state.style === 'all' || p.style === state.style) &&
+      (!q || `${p.title} ${catOf(p.cat).label} ${p.style.replace('-', ' ')}`.toLowerCase().includes(q))
+    ).sort(SORTERS[state.sort]);
+  }
+
+  const cardHTML = p => `
+    <a class="card" href="${productUrl(p)}" data-id="${p.id}">
+      <div class="card__media">${productMedia(p)}${p.badge ? `<span class="badge ${p.badgeClass || ''}">${p.badge}</span>` : ''}</div>
+      <div class="card__body">
+        <span class="card__title">${p.title}</span>
+        <span class="card__rating"><span class="rating">${p.rating.toFixed(1)}</span><span class="rating-count">${p.reviews} reviews</span></span>
+        <span class="price"><span class="price__now">${money(p.price)}</span><span class="price__was">${money(p.mrp)}</span><span class="price__off">${Math.round((1 - p.price / p.mrp) * 100)}% off</span></span>
+      </div>
+    </a>`;
+
+  function render() {
+    const list = visibleProducts();
+    $('#cards').innerHTML = list.length ? list.map(cardHTML).join('') : `
+      <div class="empty-state">
+        ${icon('search', 'icon--lg')}
+        <strong>No packages match your filters</strong>
+        <p>Try a different occasion or style, or clear the filters.</p>
+        <button class="btn btn--outline btn--sm" data-action="clear-filters">Clear filters</button>
+      </div>`;
+    $('#result-count').textContent = list.length;
+    $('#clear-filters').hidden = !(state.cat || state.style !== 'all' || state.q);
+    $$('[data-cat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === state.cat));
+    $$('[data-style]').forEach(b => b.setAttribute('aria-pressed', b.dataset.style === state.style));
+    $$('[data-sort]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sort === state.sort));
+    $$('[data-nav-cat]').forEach(a => a.dataset.navCat === state.cat ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  }
+
+  function clearFilters() {
+    Object.assign(state, { cat: null, style: 'all', q: '' });
+    $('#search').value = '';
+    render();
+  }
+
+  $('#total-ratings').textContent = PRODUCTS.reduce((s, p) => s + p.reviews, 0).toLocaleString(COUNTRY.locale);
+  $('#total-packages').textContent = PRODUCTS.length;
+
+  $('#categories').addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]'); if (!b) return;
+    state.cat = state.cat === b.dataset.cat ? null : b.dataset.cat;
+    render();
+  });
+  $('#styles').addEventListener('click', e => {
+    const b = e.target.closest('[data-style]'); if (!b) return;
+    state.style = b.dataset.style; render();
+  });
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('[data-sort]'); if (!b) return;
+    state.sort = b.dataset.sort; render();
+  });
+  $('#clear-filters').addEventListener('click', clearFilters);
+  $('#cards').addEventListener('click', e => {
+    const card = e.target.closest('.card'); if (!card) return;
+    // Packages with a photo open their own page; the rest show a quick-view window
+    const photo = card.querySelector('.media-img');
+    if (photo && photo.complete && photo.naturalWidth) return;
+    e.preventDefault(); openProduct(card.dataset.id);
+  });
+
+  // Header search + Ctrl/⌘+K
+  const search = $('#search');
+  search.addEventListener('input', () => { state.q = search.value; render(); });
+  search.addEventListener('keydown', e => { if (e.key === 'Enter') $('#packages').scrollIntoView({ behavior: 'smooth' }); });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); search.focus(); search.select(); }
+  });
+
+  // Nav links filter by occasion
+  $('#site-nav').addEventListener('click', e => {
+    const a = e.target.closest('[data-nav-cat]');
+    if (!a) { if (e.target.closest('a[href^="#"]:not([data-action])')) closeMenu(); return; }
+    e.preventDefault();
+    state.cat = a.dataset.navCat; render();
+    $('#packages').scrollIntoView({ behavior: 'smooth' });
+    closeMenu();
+  });
+
+  // Mobile menu
+  const menuBtn = $('#menu-btn'), nav = $('#site-nav');
+  function closeMenu() { nav.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', nav.classList.toggle('is-open')));
+
+  /* ---------- Product detail ---------- */
+  function openProduct(id) {
+    const p = productOf(id); if (!p) return;
+    $('#pm-title').textContent = p.title;
+    $('#pm-body').innerHTML = `
+      <div class="product-detail">
+        <div class="product-detail__media">${productMedia(p)}</div>
+        <div class="product-detail__info">
+          <span class="card__rating"><span class="rating">${p.rating.toFixed(1)}</span><span class="rating-count">${p.reviews} reviews · ${catOf(p.cat).label}</span></span>
+          <span class="price"><span class="price__now">${money(p.price)}</span><span class="price__was">${money(p.mrp)}</span><span class="price__off">${Math.round((1 - p.price / p.mrp) * 100)}% off</span></span>
+          <p style="color: var(--color-text-muted)">${p.desc || DESCRIPTIONS[p.cat]}</p>
+          <ul class="check-list">
+            <li>Setup and cleanup by our team</li>
+            <li>All balloons, props and fixtures included</li>
+            <li>Ready before the time you choose</li>
+          </ul>
+          <div class="product-detail__actions">
+            <button class="btn btn--primary" data-action="book" data-id="${p.id}">Book now</button>
+            <button class="btn btn--outline" data-action="add-to-cart" data-id="${p.id}">${icon('bag', 'icon--sm')}Add to cart</button>
+          </div>
+        </div>
+      </div>`;
+    openModal('product-modal');
+  }
+
+  /* ---------- Cart ---------- */
+  function saveCart() {
+    store.set('cart', cart);
+    const n = cart.length, badge = $('#cart-count');
+    badge.textContent = n; badge.hidden = n === 0;
+    badge.parentElement.setAttribute('aria-label', n ? `Cart, ${n} item${n > 1 ? 's' : ''}` : 'Cart');
+  }
+  function addToCart(id) {
+    if (cart.includes(id)) { toast('This package is already in your cart'); return; }
+    cart.push(id); saveCart();
+    toast(`Added "${productOf(id).title}" to your cart`);
+  }
+  function renderCart() {
+    const body = $('#cart-body');
+    if (!cart.length) {
+      body.innerHTML = `<div class="empty-state" style="border: 0; padding-block: var(--space-8)">${icon('bag', 'icon--lg')}<strong>Your cart is empty</strong><p>Browse packages and add the ones you like.</p><button class="btn btn--primary btn--sm" data-action="browse">Browse packages</button></div>`;
+      return;
+    }
+    const total = cart.reduce((s, id) => s + productOf(id).price, 0);
+    body.innerHTML = `
+      <div>${cart.map(id => { const p = productOf(id); return `
+        <div class="cart-item">
+          <div class="cart-item__img">${productMedia(p)}</div>
+          <div><div class="cart-item__title">${p.title}</div><div class="price"><span class="price__now">${money(p.price)}</span></div></div>
+          <button class="icon-btn" data-action="remove-from-cart" data-id="${p.id}" aria-label="Remove ${p.title}">${icon('trash', 'icon--sm')}</button>
+        </div>`; }).join('')}
+      </div>
+      <div class="cart-total"><span>Total</span><span>${money(total)}</span></div>
+      <button class="btn btn--primary" data-action="checkout">Book these packages</button>`;
+  }
+
+  /* ---------- Booking ---------- */
+  const bookingForm = $('#booking-form');
+  const tomorrow = (() => { const d = new Date(); d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); })();
+  $('#bk-date').min = tomorrow;
+  $('#bk-city').innerHTML = '<option value="">Choose a city</option>' + CITIES.map(c => `<option>${c}</option>`).join('');
+  $('#bk-slot').insertAdjacentHTML('beforeend', TIME_SLOTS.map(t => `<option>${t}</option>`).join(''));
+
+  function openBooking({ id = '', fromCart = false, notes = '' } = {}) {
+    const sel = $('#bk-package');
+    sel.innerHTML = (fromCart && cart.length ? `<option value="cart">Everything in my cart (${cart.length} packages)</option>` : '') +
+      '<option value="">Not sure yet, help me choose</option>' +
+      PRODUCTS.map(p => `<option value="${p.id}">${p.title} · ${money(p.price)}</option>`).join('');
+    sel.value = fromCart && cart.length ? 'cart' : id;
+    bookingForm.hidden = false; $('#booking-success').hidden = true;
+    $$('[data-error-for]', bookingForm).forEach(el => { el.hidden = true; });
+    $$('.input', bookingForm).forEach(el => el.removeAttribute('aria-invalid'));
+    if (city) $('#bk-city').value = city;
+    if (user && !$('#bk-phone').value) $('#bk-phone').value = user.phone;
+    $('#bk-notes').value = notes;
+    $('#product-modal').close(); $('#cart-modal').close();
+    openModal('booking-modal');
+  }
+
+  function setError(form, name, msg) {
+    const input = form.elements[name], err = $(`[data-error-for="${name}"]`, form);
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (msg) input.setAttribute('aria-describedby', err.id || (err.id = `err-${name}`)); else input.removeAttribute('aria-describedby');
+    err.textContent = msg || ''; err.hidden = !msg;
+    return !msg;
+  }
+
+  bookingForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = bookingForm.elements;
+    const checks = [
+      setError(bookingForm, 'name', f.name.value.trim().length < 2 ? 'Please enter your name.' : ''),
+      setError(bookingForm, 'phone', !isPhone(f.phone.value) ? PHONE_ERROR : ''),
+      setError(bookingForm, 'date', !f.date.value ? 'Choose the event date.' : f.date.value < tomorrow ? 'Choose a date from tomorrow onwards.' : ''),
+      setError(bookingForm, 'slot', !f.slot.value ? 'Choose when the decor should be ready.' : ''),
+      setError(bookingForm, 'city', !f.city.value ? 'Choose your city.' : ''),
+    ];
+    if (checks.includes(false)) { bookingForm.querySelector('[aria-invalid="true"]').focus(); return; }
+
+    withLoading(bookingForm.querySelector('[type="submit"]'), 900, () => {
+      const ref = 'MM-' + Math.floor(10000 + Math.random() * 90000);
+      const pkg = f.package.value === 'cart' ? `${cart.length} packages from your cart`
+                : f.package.value ? productOf(f.package.value).title : 'a package we\'ll help you choose';
+      const date = new Date(f.date.value + 'T00:00').toLocaleDateString(COUNTRY.locale, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      const success = $('#booking-success');
+      success.innerHTML = `<div class="success-state">
+          <span class="success-state__icon">${icon('check', 'icon--lg')}</span>
+          <h3>Booking request received</h3>
+          <p></p>
+          <p class="footnote">Reference <strong>${ref}</strong></p>
+          <button class="btn btn--primary" data-close>Done</button>
+        </div>`;
+      $('p', success).textContent = `Thanks, ${f.name.value.trim()}! We'll call you on ${formatPhone(f.phone.value)} to confirm ${pkg} in ${f.city.value} on ${date} (${f.slot.value}).`;
+      if (f.package.value === 'cart') { cart = []; saveCart(); }
+      bookingForm.reset(); bookingForm.hidden = true; success.hidden = false;
+    });
+  });
+
+  /* ---------- Sign in (demo, no SMS is sent) ---------- */
+  function renderSignin(step = 'phone', phone = '') {
+    const body = $('#signin-body');
+    if (user) {
+      body.innerHTML = `<div class="success-state"><span class="success-state__icon">${icon('user', 'icon--lg')}</span><h3>You're signed in</h3><p>Mobile: ${formatPhone(user.phone)}</p><button class="btn btn--outline" data-action="signout">Sign out</button></div>`;
+      return;
+    }
+    body.innerHTML = step === 'phone' ? `
+      <form id="si-form" class="sg-type" novalidate>
+        <div class="field"><label for="si-phone">Mobile number</label>
+          <input class="input" id="si-phone" name="phone" type="tel" inputmode="tel" maxlength="17" placeholder="0470 12 34 56" autocomplete="tel-national" value="${phone}">
+          <span class="field__error" data-error-for="phone" hidden></span></div>
+        <button class="btn btn--primary" type="submit" style="width: 100%">Send OTP</button>
+      </form>` : `
+      <form id="si-form" class="sg-type" novalidate>
+        <p style="font-size: var(--text-sm); color: var(--color-text-muted)">Enter the 4-digit code sent to ${formatPhone(phone)}. <button type="button" class="link-btn" data-action="signin-back" data-phone="${phone}">Change</button></p>
+        <div class="field"><label for="si-otp">OTP</label>
+          <input class="input" id="si-otp" name="otp" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="••••">
+          <span class="field__error" data-error-for="otp" hidden></span>
+          <span class="field__hint">Demo only: no SMS is sent, so any 4 digits will work.</span></div>
+        <button class="btn btn--primary" type="submit" style="width: 100%">Verify &amp; sign in</button>
+      </form>`;
+    const form = $('#si-form');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = form.querySelector('[type="submit"]');
+      if (step === 'phone') {
+        const v = form.elements.phone.value.trim();
+        if (!setError(form, 'phone', isPhone(v) ? '' : PHONE_ERROR)) return form.elements.phone.focus();
+        withLoading(btn, 700, () => { renderSignin('otp', v); $('#si-otp').focus(); });
+      } else {
+        const v = form.elements.otp.value.trim();
+        if (!setError(form, 'otp', /^\d{4}$/.test(v) ? '' : 'Enter the 4-digit code.')) return form.elements.otp.focus();
+        withLoading(btn, 700, () => {
+          user = { phone }; store.set('user', user); updateUser();
+          $('#signin-modal').close(); toast('Signed in successfully');
+        });
+      }
+    });
+    setTimeout(() => form.querySelector('input').focus());
+  }
+  function updateUser() { $('#signin-label').textContent = user ? 'My Account' : 'Sign In'; }
+
+  /* ---------- City ---------- */
+  function renderCities() {
+    $('#city-grid').innerHTML = CITIES.map(c => `<button class="chip" data-city="${c}" aria-pressed="${c === city}">${c}</button>`).join('');
+  }
+  function updateCity() { $$('[data-city-label]').forEach(el => el.textContent = city || 'Select City'); }
+  $('#city-grid').addEventListener('click', e => {
+    const b = e.target.closest('[data-city]'); if (!b) return;
+    city = b.dataset.city; store.set('city', city); updateCity();
+    $('#city-modal').close(); toast(`Showing decorators in ${city}`);
+  });
+
+  /* ---------- Global actions ---------- */
+  document.addEventListener('click', e => {
+    const closer = e.target.closest('[data-close]');
+    if (closer) { closer.closest('dialog').close(); return; }
+
+    const el = e.target.closest('[data-action]'); if (!el) return;
+    const id = el.dataset.id;
+    switch (el.dataset.action) {
+      case 'book': e.preventDefault(); openBooking({ id }); break;
+      case 'customize': openBooking({ notes: 'I\'d like a custom design: ' }); setTimeout(() => { const n = $('#bk-notes'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }); break;
+      case 'add-to-cart': addToCart(id); break;
+      case 'remove-from-cart': cart = cart.filter(x => x !== id); saveCart(); renderCart(); toast('Removed from cart'); break;
+      case 'open-cart': renderCart(); openModal('cart-modal'); break;
+      case 'checkout': openBooking({ fromCart: true }); break;
+      case 'browse': $('#cart-modal').close(); $('#packages').scrollIntoView({ behavior: 'smooth' }); break;
+      case 'open-signin': renderSignin(); openModal('signin-modal'); break;
+      case 'signin-back': renderSignin('phone', el.dataset.phone); break;
+      case 'signout': user = null; store.set('user', null); updateUser(); $('#signin-modal').close(); toast('Signed out'); break;
+      case 'open-city': e.preventDefault(); closeMenu(); renderCities(); openModal('city-modal'); break;
+      case 'open-policy': $('#policy-copy').innerHTML = $('#policy-list').innerHTML; openModal('policy-modal'); break;
+      case 'clear-filters': clearFilters(); break;
+      case 'open-enquiry': e.preventDefault(); closeMenu(); openEnquiry(); break;
+      case 'new-enquiry': showEnquiryForm(); $('#eq-event').focus(); break;
+    }
+  });
+  // Click on the dimmed backdrop closes a dialog
+  $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+  /* ---------- Reviews carousel ---------- */
+  const track = $('#reviews');
+  track.innerHTML = REVIEWS.map(([name, ini, av, r, text, meta]) => `
+    <article class="review">
+      <div class="review__head">
+        <span class="avatar ${av}" aria-hidden="true">${ini}</span>
+        <div><div class="review__name">${name}</div><div class="review__score">${r} <span class="stars" aria-label="${r} out of 5">★★★★★</span></div></div>
+      </div>
+      <p class="review__text">${text}</p>
+      <p class="review__meta">${meta}</p>
+    </article>`).join('');
+  const arrows = $$('[data-scroll]');
+  function updateArrows() {
+    arrows[0].disabled = track.scrollLeft <= 2;
+    arrows[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  }
+  arrows.forEach(btn => btn.addEventListener('click', () => track.scrollBy({ left: track.clientWidth * 0.8 * Number(btn.dataset.scroll) })));
+  track.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
+
+  /* ---------- Footer link lists ---------- */
+  $('#footer-services').innerHTML = CATEGORIES.map(c => `<li><a href="#packages" data-footer-cat="${c.key}">${c.label}</a></li>`).join('');
+  $('#footer-cities').innerHTML = CITIES.slice(0, 8).map(c => `<li><a href="#" data-footer-city="${c}">${c}</a></li>`).join('');
+  $('#footer').addEventListener('click', e => {
+    const c = e.target.closest('[data-footer-cat]'), ct = e.target.closest('[data-footer-city]');
+    if (c) { e.preventDefault(); state.cat = c.dataset.footerCat; render(); $('#packages').scrollIntoView({ behavior: 'smooth' }); }
+    if (ct) { e.preventDefault(); city = ct.dataset.footerCity; store.set('city', city); updateCity(); toast(`Showing decorators in ${city}`); }
+  });
+
+  /* ---------- Event enquiry (demo, nothing is sent) ---------- */
+  const enquiryForm = $('#enquiry-form');
+  const EVENT_TYPES = ['Birthday', 'Corporate event', 'Community event', 'Anniversary', 'Baby shower', 'Other'];
+  const BUDGETS = ['Under €100', '€100 – €250', '€250 – €500', '€500 – €1,000', '€1,000 – €2,500', 'Over €2,500'];
+  const SERVICES = ['Balloon decor', 'Backdrop & stage', 'Floral decor', 'Theme props & cut-outs', 'Lighting', 'Photo booth / selfie frame', 'Games & activity stalls', 'Cake & table setup'];
+  const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+
+  $('#eq-event').insertAdjacentHTML('beforeend', EVENT_TYPES.map(t => `<option>${t}</option>`).join(''));
+  $('#eq-budget').insertAdjacentHTML('beforeend', BUDGETS.map(b => `<option>${b}</option>`).join(''));
+  $('#eq-cities').innerHTML = CITIES.map(c => `<option value="${c}">`).join('');
+  $('#eq-services').innerHTML = SERVICES.map(s => `<label class="check-tile"><input type="checkbox" name="services" value="${s}">${s}</label>`).join('');
+  $('#eq-date').min = tomorrow;
+
+  function prefillEnquiry() {
+    if (city && !$('#eq-location').value) $('#eq-location').value = city;
+    if (user && !$('#eq-phone').value) $('#eq-phone').value = user.phone;
+  }
+  function showEnquiryForm() {
+    enquiryForm.hidden = false; $('#enquiry-success').hidden = true;
+    prefillEnquiry();
+  }
+  function openEnquiry() {
+    // After a sent enquiry, reopening starts a fresh form
+    if (!$('#enquiry-success').hidden) showEnquiryForm();
+    prefillEnquiry(); openModal('enquiry-modal');
+  }
+  function setServicesError(msg) {
+    $('#eq-services-group').setAttribute('aria-invalid', msg ? 'true' : 'false');
+    const err = $('#eq-services-err'); err.textContent = msg; err.hidden = !msg;
+    return !msg;
+  }
+
+  // Clear a field's error as soon as the user fixes it
+  enquiryForm.addEventListener('input', e => {
+    if (e.target.name === 'services') setServicesError('');
+    else if (e.target.getAttribute('aria-invalid') === 'true') setError(enquiryForm, e.target.name, '');
+  });
+
+  enquiryForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = enquiryForm.elements;
+    const guests = Number(f.guests.value);
+    const services = $$('[name="services"]:checked', enquiryForm).map(i => i.value);
+    const checks = [
+      setError(enquiryForm, 'event', !f.event.value ? 'Choose the type of event.' : ''),
+      setError(enquiryForm, 'date', !f.date.value ? 'Choose the event date.' : f.date.value < tomorrow ? 'Choose a date from tomorrow onwards.' : ''),
+      setError(enquiryForm, 'location', f.location.value.trim().length < 2 ? 'Tell us the city or venue.' : ''),
+      setError(enquiryForm, 'guests', !f.guests.value ? 'Enter the number of guests.' : guests < 1 || guests > 5000 ? 'Enter a number between 1 and 5,000.' : ''),
+      setError(enquiryForm, 'budget', !f.budget.value ? 'Choose a budget range.' : ''),
+      setServicesError(services.length ? '' : 'Choose at least one service.'),
+      setError(enquiryForm, 'name', f.name.value.trim().length < 2 ? 'Please enter your name.' : ''),
+      setError(enquiryForm, 'email', !isEmail(f.email.value) ? 'Enter a valid email address, e.g. you@example.com.' : ''),
+      setError(enquiryForm, 'phone', !isPhone(f.phone.value) ? PHONE_ERROR : ''),
+    ];
+    if (checks.includes(false)) {
+      const bad = enquiryForm.querySelector('[aria-invalid="true"]');
+      (bad.matches('fieldset') ? $('input', bad) : bad).focus();
+      return;
+    }
+
+    withLoading(enquiryForm.querySelector('[type="submit"]'), 900, () => {
+      const ref = 'MM-Q' + Math.floor(10000 + Math.random() * 90000);
+      const date = new Date(f.date.value + 'T00:00').toLocaleDateString(COUNTRY.locale, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      const success = $('#enquiry-success');
+      success.innerHTML = `<div class="success-state">
+          <span class="success-state__icon">${icon('check', 'icon--lg')}</span>
+          <h3 tabindex="-1">Thanks, we've got your enquiry</h3>
+          <p></p>
+          <p class="footnote">Reference <strong>${ref}</strong></p>
+          <div class="sg-row" style="justify-content: center">
+            <button class="btn btn--outline" type="button" data-action="new-enquiry">Send another enquiry</button>
+            <button class="btn btn--primary" type="button" data-close>Done</button>
+          </div>
+        </div>`;
+      $('p', success).textContent = `${f.name.value.trim()}, we'll contact you on ${formatPhone(f.phone.value)} or at ${f.email.value.trim()} within one working day with ideas and a quote for your ${f.event.value === 'Other' ? 'event' : f.event.value.toLowerCase()} on ${date} in ${f.location.value.trim()} (${guests} guests, ${f.budget.value}).`;
+      enquiryForm.reset(); enquiryForm.hidden = true; success.hidden = false;
+      $('h3', success).focus();
+    });
+  });
+  prefillEnquiry();
+
+  // Digits only in phone/OTP fields
+  document.addEventListener('input', e => {
+    if (e.target.matches('[inputmode="numeric"]')) e.target.value = e.target.value.replace(/\D/g, '');
+  });
+
+  /* ---------- Init ---------- */
+  render(); saveCart(); updateCity(); updateUser(); updateArrows();
+
+  // Links from product.html: #book=<id> opens the booking form, #cart opens the cart
+  const hash = decodeURIComponent(location.hash.slice(1));
+  if (hash.startsWith('book=')) openBooking({ id: productOf(hash.slice(5)) ? hash.slice(5) : '' });
+  else if (hash === 'cart') { renderCart(); openModal('cart-modal'); }
+  else if (hash === 'enquiry') openEnquiry();
+  if (hash) history.replaceState(null, '', location.pathname + location.search);
+</script>
+</body>
+</html>
